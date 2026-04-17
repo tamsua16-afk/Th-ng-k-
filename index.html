@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phân Tích Năng Lực AI - Ngọc Việt Group</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- BoxIcons for icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <i class='bx bx-brain logo-icon'></i>
+                <div>
+                    <h1 class="logo-text">AI Analytics</h1>
+                    <span class="logo-subtext">Ngọc Việt Group</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-item active" data-target="overview">
+                    <i class='bx bx-grid-alt'></i>
+                    <span>Tổng quan</span>
+                </button>
+                <button class="nav-item" data-target="readiness">
+                    <i class='bx bx-trending-up'></i>
+                    <span>Sẵn sàng & Thái độ</span>
+                </button>
+                <button class="nav-item" data-target="tools">
+                    <i class='bx bx-wrench'></i>
+                    <span>Công cụ & Rào cản</span>
+                </button>
+                <button class="nav-item" data-target="training">
+                    <i class='bx bx-book-reader'></i>
+                    <span>Đào tạo & Kỳ vọng</span>
+                </button>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="avatar">87</div>
+                    <div class="user-details">
+                        <span class="name">Tổng phản hồi</span>
+                        <span class="role">Khảo sát 2026</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-text">
+                    <h2>Báo Cáo Phân Tích Khảo Sát</h2>
+                    <p>Tổng hợp mức độ ứng dụng và góc nhìn về AI trong doanh nghiệp</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-primary" id="export-excel-btn">
+                        <i class='bx bx-table'></i> Xuất dữ liệu Excel
+                    </button>
+                </div>
+            </header>
+
+            <!-- Global Filter Bar -->
+            <div class="filter-bar glass-panel" style="position: relative; z-index: 10; margin: 20px 40px 0 40px; padding: 16px 24px; border-radius: var(--radius-lg); display: flex; gap: 20px; align-items: center; flex-wrap: wrap;">
+                <div style="font-weight: 600; color: var(--text-primary);"><i class='bx bx-filter' ></i> Bộ lọc dữ liệu:</div>
+                
+                <div class="filter-group" style="position: relative; display: flex; gap: 8px; align-items: center;">
+                    <label style="font-size: 13px; color: var(--text-secondary);">Phòng ban</label>
+                    <div class="multi-select" id="ms-dept" tabindex="0">
+                        <div class="ms-label">Tất cả</div>
+                        <div class="ms-options"></div>
+                    </div>
+                </div>
+
+                <div class="filter-group" style="position: relative; display: flex; gap: 8px; align-items: center;">
+                    <label style="font-size: 13px; color: var(--text-secondary);">Vị trí</label>
+                    <div class="multi-select" id="ms-pos" tabindex="0">
+                        <div class="ms-label">Tất cả</div>
+                        <div class="ms-options"></div>
+                    </div>
+                </div>
+
+                <div class="filter-group" style="position: relative; display: flex; gap: 8px; align-items: center;">
+                    <label style="font-size: 13px; color: var(--text-secondary);">Lĩnh vực</label>
+                    <div class="multi-select" id="ms-field" tabindex="0">
+                        <div class="ms-label">Tất cả</div>
+                        <div class="ms-options"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-scroll-area" style="position: relative; z-index: 1;">
+                
+                <!-- TAB: Tổng quan -->
+                <div id="tab-overview" class="tab-pane active">
+                    <div class="metrics-grid">
+                        <div class="metric-card glass-panel">
+                            <div class="metric-icon"><i class='bx bx-user-voice'></i></div>
+                            <div class="metric-info">
+                                <span class="metric-label">Tổng số phản hồi</span>
+                                <h3 class="metric-value">87</h3>
+                                <span class="metric-trend positive"><i class='bx bx-check'></i> 100% mẫu</span>
+                            </div>
+                        </div>
+                        <div class="metric-card glass-panel">
+                            <div class="metric-icon warning"><i class='bx bx-book-open'></i></div>
+                            <div class="metric-info">
+                                <span class="metric-label">Chưa đào tạo AI</span>
+                                <h3 class="metric-value">94%</h3>
+                                <span class="metric-trend neutral">82 người</span>
+                            </div>
+                        </div>
+                        <div class="metric-card glass-panel">
+                            <div class="metric-icon success"><i class='bx bx-rocket'></i></div>
+                            <div class="metric-info">
+                                <span class="metric-label">Dùng AI hàng ngày</span>
+                                <h3 class="metric-value">36%</h3>
+                                <span class="metric-trend neutral">31 người</span>
+                            </div>
+                        </div>
+                        <div class="metric-card glass-panel">
+                            <div class="metric-icon primary"><i class='bx bx-star'></i></div>
+                            <div class="metric-info">
+                                <span class="metric-label">Sẵn sàng mức 5</span>
+                                <h3 class="metric-value">48%</h3>
+                                <span class="metric-trend positive"><i class='bx bx-chevrons-up'></i> Cao nhất 5 cấp</span>
+                            </div>
+                        </div>
+                        <div class="metric-card glass-panel">
+                            <div class="metric-icon info"><i class='bx bx-shield-quarter'></i></div>
+                            <div class="metric-info">
+                                <span class="metric-label">Không lo AI thay thế</span>
+                                <h3 class="metric-value">48%</h3>
+                                <span class="metric-trend neutral">42 người</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="summary-box glass-panel" style="margin-bottom: 24px; padding: 24px; border-left: 4px solid var(--accent);">
+                        <h3 style="color: var(--accent); margin-bottom: 16px; font-size: 1.2rem; display: flex; align-items: center; gap: 8px;">
+                            <i class='bx bxs-check-shield'></i> Đánh giá Tổng quan & Điểm nghẽn
+                        </h3>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 16px; line-height: 1.6; color: rgba(255,255,255,0.9);">
+                            <p>
+                                <strong>Điều nổi bật nhất</strong> là 94% nhân sự chưa từng tham gia đào tạo AI, trong khi đó 36% đã dùng AI hàng ngày — cho thấy việc học chủ yếu là tự phát, không có hệ thống. Mức độ sẵn sàng thay đổi rất tích cực (48% chọn mức 5), nhưng mức độ tự tin lại thấp (67% ở mức 1–2), phản ánh rõ nhu cầu đào tạo.
+                            </p>
+                            <p>
+                                <strong>Rào cản lớn nhất</strong> là không biết viết prompt (46 lượt chọn) và lo ngại thông tin sai (38 lượt) — đây là 2 nội dung cần ưu tiên trong chương trình sắp tới.
+                            </p>
+                            
+                            <div style="background: rgba(255,255,255,0.03); border-radius: 8px; padding: 16px; border: 1px solid rgba(255,255,255,0.05);">
+                                <h4 style="color: var(--success); margin-bottom: 12px; font-size: 1.05rem;">
+                                    <i class='bx bx-trending-up'></i> Khối Văn phòng (Sau khi lọc bỏ Sản xuất – Kỹ thuật)
+                                </h4>
+                                <p style="margin-bottom: 8px;">So với toàn mẫu, nhóm này có tín hiệu tích cực hơn rõ rệt:</p>
+                                <ul style="margin-left: 20px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 4px;">
+                                    <li>Dùng AI hàng ngày tăng từ <strong style="color: var(--success);">36% → 43%</strong></li>
+                                    <li>Chưa bao giờ dùng AI giảm từ <strong style="color: var(--success);">17% → 9%</strong></li>
+                                    <li>Sẵn sàng mức 5 tăng từ <strong style="color: var(--success);">48% → 53%</strong></li>
+                                </ul>
+                                <p style="color: rgba(255,255,255,0.7); font-style: italic;">
+                                    => Điều này cho thấy khối văn phòng (Tài chính, Nhân sự, Sales, Lãnh đạo) đã có nền tảng AI tốt hơn và cực kỳ phù hợp với các chương trình đào tạo ứng dụng nâng cao.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="charts-grid">
+                        <div class="chart-card glass-panel">
+                            <div class="chart-header">
+                                <h3 class="chart-title">Phân bổ theo phòng ban</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="c1"></canvas>
+                            </div>
+                            <div class="custom-legend" id="legend-c1"></div>
+                        </div>
+                        <div class="chart-card glass-panel">
+                            <div class="chart-header">
+                                <h3 class="chart-title">Phân bổ theo vị trí</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="c2"></canvas>
+                            </div>
+                            <div class="custom-legend" id="legend-c2"></div>
+                        </div>
+                        <div class="chart-card glass-panel">
+                            <div class="chart-header">
+                                <h3 class="chart-title">Lĩnh vực hoạt động</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="c3"></canvas>
+                            </div>
+                            <div class="custom-legend" id="legend-c3"></div>
+                        </div>
+                        <div class="chart-card glass-panel bar-chart">
+                            <div class="chart-header">
+                                <h3 class="chart-title">Tần suất sử dụng AI</h3>
+                            </div>
+                            <div class="chart-container bar-container">
+                                <canvas id="c9"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-card glass-panel bar-chart">
+                            <div class="chart-header">
+                                <h3 class="chart-title">Mức độ sẵn sàng thay đổi (1–5)</h3>
+                            </div>
+                            <div class="chart-container bar-container">
+                                <canvas id="c5"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB: Sẵn sàng & Thái độ -->
+                <div id="tab-readiness" class="tab-pane">
+                    <div class="charts-grid">
+                        <div class="chart-card glass-panel bar-chart">
+                            <div class="chart-header">
+                                <h3 class="chart-title">Mức độ tự tin khi dùng AI (1–5)</h3>
+                            </div>
+                            <div class="chart-container bar-container">
+                                <canvas id="c6"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-card glass-panel">
+                            <div class="chart-header">
+                                <h3 class="chart-title">Nhận thức về AI</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="c7"></canvas>
+                            </div>
+                            <div class="custom-legend" id="legend-c7"></div>
+                        </div>
+                        <div class="chart-card glass-panel">
+                            <div class="chart-header">
+                                <h3 class="chart-title">Lo lắng AI ảnh hưởng công việc</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="c8"></canvas>
+                            </div>
+                            <div class="custom-legend" id="legend-c8"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB: Công cụ & Rào cản -->
+                <div id="tab-tools" class="tab-pane">
+                    <div class="charts-grid double-col">
+                        <div class="chart-card glass-panel">
+                            <div class="chart-header">
+                                <h3 class="chart-title">Thời gian lặp lại mỗi tuần</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="c4"></canvas>
+                            </div>
+                            <div class="custom-legend" id="legend-c4"></div>
+                        </div>
+                        <div class="chart-card glass-panel">
+                            <div class="chart-header">
+                                <h3 class="chart-title">Công cụ AI đã sử dụng (Chọn nhiều)</h3>
+                            </div>
+                            <div class="chart-container horizontal-bar">
+                                <canvas id="c10"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-card glass-panel span-full">
+                            <div class="chart-header">
+                                <h3 class="chart-title">Rào cản lớn nhất khi dùng AI</h3>
+                            </div>
+                            <div class="chart-container horizontal-bar">
+                                <canvas id="c11"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB: Đào tạo & Kỳ vọng -->
+                <div id="tab-training" class="tab-pane">
+                    <div class="charts-grid">
+                        <div class="chart-card glass-panel">
+                            <div class="chart-header">
+                                <h3 class="chart-title">Hình thức đào tạo phù hợp nhất</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="c12"></canvas>
+                            </div>
+                            <div class="custom-legend" id="legend-c12"></div>
+                        </div>
+                        <div class="chart-card glass-panel">
+                            <div class="chart-header">
+                                <h3 class="chart-title">Kỳ vọng sau chương trình</h3>
+                            </div>
+                            <div class="chart-container horizontal-bar">
+                                <canvas id="c13"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-card glass-panel span-full">
+                            <div class="chart-header">
+                                <h3 class="chart-title">Sẵn sàng tham gia hoạt động nào</h3>
+                            </div>
+                            <div class="chart-container url-bar-container bar-container-wide">
+                                <canvas id="c14"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Chart.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+    <!-- SheetJS for Excel -->
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
